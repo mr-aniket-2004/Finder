@@ -1,0 +1,114 @@
+{
+  "python": {
+    "category": "language",
+    "aliases": ["python", "python3", "python 3", "py"]
+  },
+  "django": {
+    "category": "framework",
+    "aliases": ["django"]
+  },
+  "drf": {
+    "category": "framework",
+    "aliases": ["django rest framework", "django rest", "drf"]
+  },
+  "fastapi": {
+    "category": "framework",
+    "aliases": ["fastapi", "fast api"]
+  },
+  "flask": {
+    "category": "framework",
+    "aliases": ["flask"]
+  },
+  "postgresql": {
+    "category": "database",
+    "aliases": ["postgresql", "postgres", "psql", "pg"]
+  },
+  "mysql": {
+    "category": "database",
+    "aliases": ["mysql"]
+  },
+  "mongodb": {
+    "category": "database",
+    "aliases": ["mongodb", "mongo"]
+  },
+  "sql": {
+    "category": "database",
+    "aliases": ["sql"]
+  },
+  "nosql": {
+    "category": "database",
+    "aliases": ["nosql"]
+  },
+  "rest_api": {
+    "category": "architecture_api",
+    "aliases": ["rest api", "rest apis", "restful"]
+  },
+  "json": {
+    "category": "architecture_api",
+    "aliases": ["json"]
+  },
+  "xml": {
+    "category": "architecture_api",
+    "aliases": ["xml"]
+  },
+  "oop": {
+    "category": "concepts",
+    "aliases": ["oop", "oops"]
+  },
+  "caching": {
+    "category": "cache_queue",
+    "aliases": ["caching", "cache"]
+  },
+  "redis": {
+    "category": "cache_queue",
+    "aliases": ["redis"]
+  },
+  "celery": {
+    "category": "cache_queue",
+    "aliases": ["celery"]
+  },
+  "rabbitmq": {
+    "category": "cache_queue",
+    "aliases": ["rabbitmq", "rabitmq"]
+  },
+  "sqlalchemy": {
+    "category": "orm",
+    "aliases": ["sqlalchemy", "sql alchemy"]
+  },
+  "pydantic": {
+    "category": "validation",
+    "aliases": ["pydantic"]
+  },
+  "docker": {
+    "category": "cloud_devops",
+    "aliases": ["docker", "dockerfile", "docker-compose", "docker compose"]
+  },
+  "git": {
+    "category": "tooling",
+    "aliases": ["git", "github", "gitlab"]
+  },
+  "bitbucket": {
+    "category": "tooling",
+    "aliases": ["bitbucket"]
+  },
+  "jenkins": {
+    "category": "cloud_devops",
+    "aliases": ["jenkins"]
+  },
+  "maven": {
+    "category": "tooling",
+    "aliases": ["maven"]
+  },
+  "pytest": {
+    "category": "testing",
+    "aliases": ["pytest", "py.test"]
+  },
+  "linux": {
+    "category": "cloud_devops",
+    "aliases": ["linux", "ubuntu", "bash"]
+  },
+  "aws": {
+    "category": "cloud_devops",
+    "aliases": ["aws", "amazon web services", "ec2", "s3"]
+  }
+}

@@ -1,4 +1,4 @@
-# Secrets
+# Secrets & Local Env
 .env
 .env.*
 !.env.example
@@ -6,6 +6,8 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
 .venv/
 venv/
 .pytest_cache/
@@ -13,14 +15,18 @@ venv/
 .coverage
 htmlcov/
 
-# Frontend (for later)
+# Frontend
 node_modules/
 dist/
+dist-ssr/
 build/
+*.local
 
 # Personal data and generated files
 jd.txt
 *.pdf
+*.aux
+*.out
 output/
 
 # Logs, editor and OS files
