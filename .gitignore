@@ -28,6 +28,8 @@ jd.txt
 *.aux
 *.out
 output/
+test/
+tests/
 
 # Logs, editor and OS files
 *.log
