@@ -35,60 +35,76 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="lv2-nav-wrap">
-      <div className="lv2-nav">
-        <Link to="/" className="lv2-wordmark" aria-label="Finder home">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className="lv2-wordmark-icon"
+    <>
+      <header className="lv2-nav-wrap">
+        <div className="lv2-nav">
+          <Link
+            to="/"
+            className="lv2-wordmark"
+            aria-label="Finder home"
+            onClick={() => setMenuOpen(false)}
           >
-            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.2" />
-            <circle cx="12" cy="12" r="3" fill="currentColor" />
-          </svg>
-          <span>Finder</span>
-        </Link>
-
-        <nav className="lv2-nav-links" aria-label="Primary">
-          {SECTION_LINKS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={activeId === item.id ? "lv2-nav-link is-active" : "lv2-nav-link"}
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              className="lv2-wordmark-icon"
             >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.2" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+            <span>Finder</span>
+          </Link>
 
-        <div className="lv2-nav-actions">
-          <Link to="/login" className="lv2-btn lv2-btn-sm lv2-btn-outline">
-            Login
-          </Link>
-          <Link to="/signup" className="lv2-btn lv2-btn-sm lv2-btn-primary">
-            Sign up
-          </Link>
+          <nav className="lv2-nav-links" aria-label="Primary">
+            {SECTION_LINKS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={activeId === item.id ? "lv2-nav-link is-active" : "lv2-nav-link"}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="lv2-nav-actions">
+            <Link to="/login" className="lv2-btn lv2-btn-sm lv2-btn-outline">
+              Login
+            </Link>
+            <Link to="/signup" className="lv2-btn lv2-btn-sm lv2-btn-primary">
+              Sign up
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            className="lv2-menu-btn"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className={menuOpen ? "lv2-menu-icon is-open" : "lv2-menu-icon"}>
+              {menuOpen ? <X size={20} weight="regular" /> : <List size={20} weight="regular" />}
+            </span>
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="lv2-menu-btn"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span className={menuOpen ? "lv2-menu-icon is-open" : "lv2-menu-icon"}>
-            {menuOpen ? <X size={20} weight="regular" /> : <List size={20} weight="regular" />}
-          </span>
-        </button>
-      </div>
+      </header>
 
       {menuOpen && (
-        <div className="lv2-mobile-drawer" role="dialog" aria-label="Mobile menu">
+        <div className="lv2-mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
           <nav className="lv2-mobile-links">
             {SECTION_LINKS.map((item, index) => (
               <a
@@ -120,6 +136,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
