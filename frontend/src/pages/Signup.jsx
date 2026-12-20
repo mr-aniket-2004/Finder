@@ -3,6 +3,8 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Button, Card } from "../components/ui/UiComponents";
 import { useAuth } from "../hooks/useAuth";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function Signup() {
   const { isAuthenticated, signup } = useAuth();
   const navigate = useNavigate();
@@ -18,12 +20,21 @@ export function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
+      setError("Enter a valid email address");
+      return;
+    }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
     setLoading(true);
     try {
-      await signup(email, password);
+      await signup(trimmedEmail, password);
       navigate("/onboarding");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Signup failed.");
+      setError(err instanceof Error ? err.message : "Account could not be created");
     } finally {
       setLoading(false);
     }
@@ -35,7 +46,7 @@ export function Signup() {
         title="Create your Finder account"
         subtitle="Phase 1 uses your verified fact bank so resumes never invent claims."
       >
-        <form className="form-stack" onSubmit={handleSubmit}>
+        <form className="form-stack" onSubmit={handleSubmit} noValidate>
           <label className="field">
             <span>Email</span>
             <input
@@ -56,7 +67,11 @@ export function Signup() {
               minLength={6}
             />
           </label>
-          {error && <p className="error-text">{error}</p>}
+          {error && (
+            <p className="error-text" role="alert">
+              {error}
+            </p>
+          )}
           <Button type="submit" disabled={loading}>
             {loading ? "Creating account..." : "Sign up"}
           </Button>

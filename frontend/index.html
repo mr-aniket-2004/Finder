@@ -2,9 +2,100 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Finder — Python Backend Job Match & Safe Resume Studio</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Finder: job match scores and truthful resume tailoring</title>
+    <meta
+      name="description"
+      content="Paste a job description, see your match score and skill gaps, and export an ATS friendly resume built only from facts you have verified."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Finder: job match scores and truthful resume tailoring" />
+    <meta
+      property="og:description"
+      content="Paste a job description, see your match score and skill gaps, and export an ATS friendly resume built only from facts you have verified."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Finder: job match scores and truthful resume tailoring" />
+    <meta
+      name="twitter:description"
+      content="Paste a job description, see your match score and skill gaps, and export an ATS friendly resume built only from facts you have verified."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Finder write things I have not done?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Tailoring only selects, reorders and rephrases facts saved in your fact bank. Skills you lack go into a learning gap list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the match score worked out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Finder extracts the required and preferred skills from the job description and compares them with the skills in your profile. The breakdown shows what matched, what is missing and why."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work for roles outside software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Finder compares the skills listed in a job description with the skills in your profile, so it is not tied to one field. It is a prototype, so scores are most reliable for postings that list skills clearly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Finder apply to jobs for me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You apply yourself. Finder helps you pick where to apply, prepares the resume and tracks the application."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change what Finder suggests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every edit appears as a diff, and nothing is exported until you approve it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I get at the end?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An ATS friendly PDF resume built from your approved edits, plus a saved match report for the job."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Finder free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Finder is a prototype and is free to use for now."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can see my data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your profile and fact bank live in your own account and are protected by row level security, so other users cannot read them."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

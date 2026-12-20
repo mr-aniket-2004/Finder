@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./hooks/useAuth";
 import { JobProvider } from "./hooks/useJob";
 import { AppLayout } from "./layouts/AppLayout";
@@ -9,11 +9,14 @@ import { DiffReview } from "./pages/DiffReview";
 import { Landing } from "./pages/Landing";
 import { Login } from "./pages/Login";
 import { MatchResult } from "./pages/MatchResult";
+import { NotFound } from "./pages/NotFound";
 import { Onboarding } from "./pages/Onboarding";
+import { Privacy } from "./pages/Privacy";
 import { Profile } from "./pages/Profile";
 import { ResumePreview } from "./pages/ResumePreview";
 import { Settings } from "./pages/Settings";
 import { Signup } from "./pages/Signup";
+import { Terms } from "./pages/Terms";
 import { ProtectedRoute } from "./routes/ProtectedRoute";
 
 export function App() {
@@ -25,6 +28,8 @@ export function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
 
             <Route element={<ProtectedRoute />}>
               <Route path="/onboarding" element={<Onboarding />} />
@@ -40,7 +45,7 @@ export function App() {
               </Route>
             </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
       </JobProvider>

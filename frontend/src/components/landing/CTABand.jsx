@@ -1,17 +1,29 @@
+import { ArrowRight } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
+import { useScrollReveal } from "./useScrollReveal";
 
 export function CTABand() {
+  const { ref, visible } = useScrollReveal();
+
   return (
-    <section className="landing-section landing-cta-section">
-      <div className="landing-container landing-cta-box">
-        <h2 className="landing-section-heading">Ready to evaluate your next Python backend role?</h2>
-        <p className="muted">
-          Create your profile, paste a job description, and see exactly where you stand.
-        </p>
-        <div className="btn-row" style={{ justifyContent: "center", marginTop: "1.25rem" }}>
-          <Link to="/signup" className="btn btn-primary">
-            Create free account
-          </Link>
+    <section className="lv2-section">
+      <div
+        ref={ref}
+        className={visible ? "lv2-container lv2-reveal is-visible" : "lv2-container lv2-reveal"}
+      >
+        <div className="lv2-white-cta-card">
+          <div>
+            <h2 className="lv2-section-heading">Ready to score your next application?</h2>
+            <p className="lv2-body-3">
+              Create your profile, paste a job description and see exactly where you stand.
+            </p>
+          </div>
+          <div className="lv2-cta-actions">
+            <Link to="/signup" className="lv2-btn lv2-btn-md lv2-btn-dark">
+              <span>Build your fact bank</span>
+              <ArrowRight size={16} weight="regular" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

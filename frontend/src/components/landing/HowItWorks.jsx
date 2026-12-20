@@ -1,37 +1,56 @@
+import { ArrowRight, ClipboardText, Database } from "@phosphor-icons/react";
+import { useScrollReveal } from "./useScrollReveal";
+
 const STEPS = [
   {
     step: "01",
-    title: "Build your verified fact bank",
+    icon: Database,
+    title: "Build your fact bank",
     description:
-      "Save skills, projects, education, and metrics once with supporting evidence so nothing is ever fabricated.",
+      "Save skills, projects, education and metrics once, with supporting evidence.",
   },
   {
     step: "02",
+    icon: ClipboardText,
     title: "Paste a job description",
     description:
-      "Extract required and preferred Python backend skills deterministically and view your 0-100 match breakdown.",
+      "Finder pulls out the required and preferred skills and shows your match breakdown.",
   },
   {
     step: "03",
-    title: "Approve diffs & export PDF",
+    icon: ArrowRight,
+    title: "Approve and export",
     description:
-      "Review every proposed resume edit side by side before compiling an ATS-checked PDF and logging your application.",
+      "Review each suggested edit, approve it, then export an ATS friendly PDF.",
   },
 ];
 
 export function HowItWorks() {
+  const { ref, visible } = useScrollReveal();
+
   return (
-    <section id="how-it-works" className="landing-section">
-      <div className="landing-container">
-        <h2 className="landing-section-heading">How Finder works</h2>
-        <div className="landing-three-grid">
-          {STEPS.map((item) => (
-            <div key={item.step} className="card">
-              <span className="landing-step-num">{item.step}</span>
-              <h3 className="landing-card-heading">{item.title}</h3>
-              <p className="muted">{item.description}</p>
-            </div>
-          ))}
+    <section id="how-it-works" className="lv2-section lv2-section-base">
+      <div
+        ref={ref}
+        className={visible ? "lv2-container lv2-reveal is-visible" : "lv2-container lv2-reveal"}
+      >
+        <h2 className="lv2-section-heading">How Finder works</h2>
+        <div className="lv2-three-grid">
+          {STEPS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article key={item.step} className="lv2-card">
+                <div className="lv2-step-top">
+                  <div className="lv2-icon-box" aria-hidden="true">
+                    <Icon size={20} weight="regular" />
+                  </div>
+                  <span className="lv2-caption-2">{item.step}</span>
+                </div>
+                <h3 className="lv2-title-1">{item.title}</h3>
+                <p className="lv2-body-3">{item.description}</p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
