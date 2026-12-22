@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
-import { Button, Card } from "../components/ui/UiComponents";
+import { Navigate, useNavigate } from "react-router-dom";
+import signupIllustration from "../assets/Landing_page/finder-signup.svg";
+import { AuthShell } from "../components/auth/AuthShell";
 import { useAuth } from "../hooks/useAuth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -11,6 +12,7 @@ export function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
 
   if (isAuthenticated) {
@@ -20,6 +22,7 @@ export function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setNotice("");
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
       setError("Enter a valid email address");
@@ -40,46 +43,36 @@ export function Signup() {
     }
   };
 
+  const handleOAuthClick = (provider) => {
+    setError("");
+    setNotice(`${provider} sign-up UI is ready. Backend OAuth will be connected next.`);
+  };
+
   return (
-    <div className="auth-shell">
-      <Card
-        title="Create your Finder account"
-        subtitle="Phase 1 uses your verified fact bank so resumes never invent claims."
-      >
-        <form className="form-stack" onSubmit={handleSubmit} noValidate>
-          <label className="field">
-            <span>Email</span>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
-            />
-          </label>
-          <label className="field">
-            <span>Password (min 6 characters)</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={6}
-            />
-          </label>
-          {error && (
-            <p className="error-text" role="alert">
-              {error}
-            </p>
-          )}
-          <Button type="submit" disabled={loading}>
-            {loading ? "Creating account..." : "Sign up"}
-          </Button>
-        </form>
-        <p className="auth-footer">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-      </Card>
-    </div>
+    <AuthShell
+      reversed
+      pageTitle="Sign up — Finder"
+      heading="Create your account"
+      subtitle="Start your verified fact bank and generate ATS friendly resumes without invented claims."
+      submitLabel="Create account"
+      loadingLabel="Creating account..."
+      email={email}
+      onEmailChange={setEmail}
+      password={password}
+      onPasswordChange={setPassword}
+      passwordLabel="Password (min 6 characters)"
+      onSubmit={handleSubmit}
+      loading={loading}
+      error={error}
+      notice={notice}
+      onOAuthClick={handleOAuthClick}
+      footerPrompt="Already have an account?"
+      footerLinkText="Login"
+      footerLinkTo="/login"
+      showcaseHeading="Keep every resume line true."
+      showcaseSub="Store your verified skills and projects once, and review every tailored change as a side by side diff."
+      illustrationSrc={signupIllustration}
+      illustrationAlt="Interactive illustration showing the three steps: build profile, paste a job, and approve changes"
+    />
   );
 }

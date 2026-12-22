@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
-import { Button, Card } from "../components/ui/UiComponents";
+import { Navigate, useNavigate } from "react-router-dom";
+import loginIllustration from "../assets/Landing_page/finder-login.svg";
+import { AuthShell } from "../components/auth/AuthShell";
 import { useAuth } from "../hooks/useAuth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -10,7 +11,9 @@ export function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [keepSignedIn, setKeepSignedIn] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
 
   if (isAuthenticated) {
@@ -20,6 +23,7 @@ export function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setNotice("");
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
       setError("Enter a valid email address");
@@ -42,6 +46,7 @@ export function Login() {
 
   const handleDemo = async () => {
     setError("");
+    setNotice("");
     setLoading(true);
     try {
       await demoLogin();
@@ -53,52 +58,68 @@ export function Login() {
     }
   };
 
+  const handleOAuthClick = (provider) => {
+    setError("");
+    setNotice(`${provider} sign-in UI is ready. Backend OAuth will be connected next.`);
+  };
+
   return (
-    <div className="auth-shell">
-      <Card
-        title="Sign in to Finder"
-        subtitle="Score jobs and tailor ATS friendly resumes from your verified fact bank."
-      >
-        <form className="form-stack" onSubmit={handleSubmit} noValidate>
-          <label className="field">
-            <span>Email</span>
+    <AuthShell
+      pageTitle="Login — Finder"
+      heading="Welcome back"
+      subtitle="Sign in to view your match scores, verified fact bank, and saved applications."
+      submitLabel="Login"
+      loadingLabel="Signing in..."
+      email={email}
+      onEmailChange={setEmail}
+      password={password}
+      onPasswordChange={setPassword}
+      onSubmit={handleSubmit}
+      loading={loading}
+      error={error}
+      notice={notice}
+      onOAuthClick={handleOAuthClick}
+      extraMeta={
+        <div className="auth-meta-row">
+          <label className="auth-remember">
             <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
+              type="checkbox"
+              checked={keepSignedIn}
+              onChange={(e) => setKeepSignedIn(e.target.checked)}
             />
+            <span>Keep me signed in</span>
           </label>
-          <label className="field">
-            <span>Password</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </label>
-          {error && (
-            <p className="error-text" role="alert">
-              {error}
-            </p>
-          )}
-          <div className="btn-row">
-            <Button type="submit" disabled={loading}>
-              {loading ? "Signing in..." : "Login"}
-            </Button>
-            {demoEnabled && (
-              <Button variant="secondary" onClick={handleDemo} disabled={loading}>
-                Try demo login
-              </Button>
-            )}
-          </div>
-        </form>
-        <p className="auth-footer">
-          New here? <Link to="/signup">Create an account</Link>
-        </p>
-      </Card>
-    </div>
+          <button
+            type="button"
+            className="auth-text-btn"
+            onClick={() => {
+              setError("");
+              setNotice("Password reset will be enabled when Supabase email recovery is wired.");
+            }}
+          >
+            Forgot password
+          </button>
+        </div>
+      }
+      extraActions={
+        demoEnabled && (
+          <button
+            type="button"
+            className="btn btn-secondary auth-submit-btn"
+            onClick={handleDemo}
+            disabled={loading}
+          >
+            Try demo login
+          </button>
+        )
+      }
+      footerPrompt="Don't have an account?"
+      footerLinkText="Sign up"
+      footerLinkTo="/signup"
+      showcaseHeading="Score jobs before you apply."
+      showcaseSub="See your match breakdown and skill gaps clearly, then export an ATS friendly resume from your verified facts."
+      illustrationSrc={loginIllustration}
+      illustrationAlt="Interactive illustration showing sample match score, matched and missing skills, and application tracker"
+    />
   );
 }

@@ -101,11 +101,16 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--lv2-text-primary);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-decoration: none;
+}
+
+.lv2-wordmark-icon {
+  color: #93c5fd;
+  filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.55));
 }
 
 .lv2-wordmark:hover {
@@ -570,8 +575,193 @@
   margin-bottom: 0;
 }
 
-.lv2-legal-box {
-  max-width: 760px;
+.lv2-legal-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lv2-legal-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--lv2-border);
+}
+
+.lv2-legal-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.lv2-legal-toc {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lv2-legal-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lv2-text-secondary);
+}
+
+.lv2-legal-toc-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lv2-legal-toc-indicator {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.75);
+  transition:
+    transform 360ms var(--lv2-ease),
+    height 360ms var(--lv2-ease),
+    opacity 200ms ease;
+  pointer-events: none;
+}
+
+.lv2-legal-toc-link {
+  color: var(--lv2-text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+  padding: 6px 0 6px 14px;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: lv2-toc-enter 380ms var(--lv2-ease) forwards;
+  transition:
+    color 240ms var(--lv2-ease),
+    transform 240ms var(--lv2-ease),
+    background-color 240ms var(--lv2-ease);
+  border-radius: 0 8px 8px 0;
+}
+
+.lv2-legal-toc-link:hover {
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateX(4px);
+}
+
+.lv2-legal-toc-link.is-active {
+  color: #ffffff;
+  font-weight: 600;
+  background: rgba(96, 165, 250, 0.08);
+}
+
+.lv2-legal-section.is-target h2 {
+  color: #93c5fd;
+  transition: color 350ms var(--lv2-ease);
+}
+
+@keyframes lv2-toc-enter {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv2-legal-toc-indicator {
+    transition: none;
+  }
+
+  .lv2-legal-toc-link {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: color 150ms ease;
+  }
+
+  .lv2-legal-toc-link:hover {
+    transform: none;
+  }
+}
+
+.lv2-legal-prose {
+  display: flex;
+  flex-direction: column;
+}
+
+.lv2-legal-section {
+  padding-block: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 88px;
+}
+
+.lv2-legal-section:first-child {
+  padding-top: 0;
+}
+
+.lv2-legal-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.lv2-legal-section h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--lv2-text-primary);
+}
+
+.lv2-legal-section p,
+.lv2-legal-section li {
+  margin: 0;
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--lv2-text-secondary);
+}
+
+.lv2-legal-section strong {
+  color: var(--lv2-text-primary);
+  font-weight: 600;
+}
+
+.lv2-legal-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lv2-legal-note {
+  padding: 4px 0 4px 14px;
+  border-left: 2px solid #60a5fa;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.lv2-legal-link {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+.lv2-legal-link:hover {
+  color: #ffffff;
 }
 
 /* 4-Card Glass Showcase Strip (Directly inspired by Image 2's 4-card row) */
@@ -920,12 +1110,18 @@
   .lv2-three-grid,
   .lv2-diff-grid,
   .lv2-problem-box,
-  .lv2-faq-wrap {
+  .lv2-faq-wrap,
+  .lv2-legal-layout {
     grid-template-columns: 1fr;
   }
 
-  .lv2-faq-intro {
+  .lv2-faq-intro,
+  .lv2-legal-toc {
     position: static;
+  }
+
+  .lv2-legal-toc {
+    display: none;
   }
 }
 
